@@ -2,6 +2,10 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:template_flutter/features/dashboard/presentation/dashboard_screen.dart';
+import '../features/dashboard/presentation/add_transaction_screen.dart';
+import '../features/dashboard/presentation/reports_screen.dart';
+import '../features/dashboard/presentation/alarm_screen.dart';
 import '../features/auth/presentation/login.dart';
 import '../features/auth/presentation/signup.dart';
 import '../features/user_profile/presentation/profile.dart';
@@ -17,12 +21,11 @@ final class Routes {
   static const String forgotPWScreen = '/ForgotPWScreen';
   static const String otpScreen = '/OtpScreen';
   static const String setPassword = '/SetPassword';
-  //products_with_pagination
-  static const String productsWithPagination = '/ProductsWithPagination';
-  //ProductsScreen
-  static const String productsScreen = '/ProductsScreen';
-  //ProductDetailsScreen
-  static const String productDetailsScreen = '/ProductDetailsScreen';
+  //Dashboard Routes
+  static const String dashboardScreen = '/DashboardScreen';
+  static const String addTransactionScreen = '/AddTransactionScreen';
+  static const String reportsScreen = '/ReportsScreen';
+  static const String alarmScreen = '/AlarmScreen';
 
   // Main App Routes
   static const String homeScreen = '/home_screen';
@@ -50,12 +53,31 @@ final class RouteGenerator {
             : _FadedTransitionRoute(
                 widget: const SignUpScreen(), settings: settings);
 
-      // Product routes removed
+      //--------------------------- Dashboard Routes ---------------------------
+      case Routes.dashboardScreen:
+        return defaultTargetPlatform == TargetPlatform.iOS
+            ? CupertinoPageRoute(builder: (context) => const DashboardScreen())
+            : _FadedTransitionRoute(
+                widget: const DashboardScreen(), settings: settings);
 
-      // case Routes.forgotPWScreen:
-      //   return defaultTargetPlatform == TargetPlatform.iOS
-      //       ? CupertinoPageRoute(builder: (context) => const ForgotPWScreen())
-      //       : _FadedTransitionRoute(widget: const ForgotPWScreen(), settings: settings);
+      case Routes.addTransactionScreen:
+        return defaultTargetPlatform == TargetPlatform.iOS
+            ? CupertinoPageRoute(
+                builder: (context) => const AddTransactionScreen())
+            : _FadedTransitionRoute(
+                widget: const AddTransactionScreen(), settings: settings);
+
+      case Routes.reportsScreen:
+        return defaultTargetPlatform == TargetPlatform.iOS
+            ? CupertinoPageRoute(builder: (context) => const ReportsScreen())
+            : _FadedTransitionRoute(
+                widget: const ReportsScreen(), settings: settings);
+
+      case Routes.alarmScreen:
+        return defaultTargetPlatform == TargetPlatform.iOS
+            ? CupertinoPageRoute(builder: (context) => const AlarmScreen())
+            : _FadedTransitionRoute(
+                widget: const AlarmScreen(), settings: settings);
 
       // case Routes.otpScreen:
       //   final args = settings.arguments as Map;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
@@ -9,7 +10,14 @@ class CustomTextFormField extends StatelessWidget {
     this.validator,
     this.isPassword = false,
     this.prefixIcon,
-    this.textInputAction,  this.keyboardType,
+    this.textInputAction,
+    this.keyboardType,
+    this.style,
+    this.hintStyle,
+    this.labelStyle,
+    this.iconColor,
+    this.fillColor,
+    this.filled,
   });
 
   final TextEditingController controller;
@@ -20,6 +28,12 @@ class CustomTextFormField extends StatelessWidget {
   final IconData? prefixIcon;
   final TextInputAction? textInputAction;
   final TextInputType? keyboardType;
+  final TextStyle? style;
+  final TextStyle? hintStyle;
+  final TextStyle? labelStyle;
+  final Color? iconColor;
+  final Color? fillColor;
+  final bool? filled;
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +43,36 @@ class CustomTextFormField extends StatelessWidget {
       obscureText: isPassword,
       textInputAction: textInputAction,
       keyboardType: keyboardType,
+      style: style,
       decoration: InputDecoration(
         hintText: hintText,
         labelText: labelText,
-        prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
-        // Add other decoration properties as per your UIHelper
+        hintStyle: hintStyle,
+        labelStyle: labelStyle,
+        filled: filled,
+        fillColor: fillColor,
+        prefixIcon:
+            prefixIcon != null ? Icon(prefixIcon, color: iconColor) : null,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide.none,
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide.none,
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          borderSide: BorderSide.none,
+        ),
       ),
     );
   }

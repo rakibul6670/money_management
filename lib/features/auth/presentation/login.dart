@@ -2,20 +2,14 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:template_flutter/common_widgets/custom_toast.dart';
-import 'package:template_flutter/helpers/loading_helper.dart';
 import '../../../common_widgets/custom_button.dart';
-
 import '../../../common_widgets/custom_text_button.dart';
 import '../../../common_widgets/custom_textform_field.dart';
-import '../../../networks/api_acess.dart';
 import '/constants/text_font_style.dart';
 import '/constants/validator.dart';
-
 import '/helpers/all_routes.dart';
 import '/helpers/navigation_service.dart';
 import '/helpers/ui_helpers.dart';
-
-
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -44,19 +38,13 @@ class _LoginScreenState extends State<LoginScreen> {
       });
 
       try {
-        final success = await postLoginRxObj
-            .postLogin(
-              email: _emailController.text.trim(),
-              password: _passController.text.trim(),
-            )
-            .waitingForFutureWithoutBg();
+        // Simulate backend API call
+        //  await Future.delayed(const Duration(seconds: 2));
 
-        if (success) {
-          log("Login Successful");
+        log("Login Successful");
 
-          customToastMessage('Success', "You have sucessfully logged in");
-          NavigationService.navigateTo(Routes.productsScreen);
-        }
+        customToastMessage('Success', "You have sucessfully logged in");
+        NavigationService.navigateTo(Routes.dashboardScreen);
       } catch (e) {
         customToastMessage("Failed", "Login failed. Please try again.");
       } finally {
@@ -74,8 +62,11 @@ class _LoginScreenState extends State<LoginScreen> {
     _emailController.text = "test@example.com";
     _passController.text = "password123";
     return Scaffold(
+      extendBodyBehindAppBar: true,
       backgroundColor: Colors.transparent,
       body: Container(
+        height: double.infinity,
+        width: double.infinity,
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage('assets/images/splash_auth_bg.png'),
@@ -122,6 +113,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           labelText: "Email or Phone Number",
                           prefixIcon: Icons.email_outlined,
                           textInputAction: TextInputAction.next,
+                          style: TextFontStyle.textStylec14cFFFFFFInter400,
+                          hintStyle: TextFontStyle.textStylec14cFFFFFFInter400
+                              .copyWith(color: Colors.white70),
+                          labelStyle: TextFontStyle.textStylec14cFFFFFFInter400
+                              .copyWith(color: Colors.white70),
+                          iconColor: Colors.white70,
+                          filled: true,
+                          fillColor: Colors.white.withValues(alpha: .1),
                         ),
 
                         UIHelper.verticalSpace(16.h),
@@ -135,6 +134,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           labelText: "Password",
                           prefixIcon: Icons.lock_outline,
                           textInputAction: TextInputAction.done,
+                          style: TextFontStyle.textStylec14cFFFFFFInter400,
+                          hintStyle: TextFontStyle.textStylec14cFFFFFFInter400
+                              .copyWith(color: Colors.white70),
+                          labelStyle: TextFontStyle.textStylec14cFFFFFFInter400
+                              .copyWith(color: Colors.white70),
+                          iconColor: Colors.white70,
+                          filled: true,
+                          fillColor: Colors.white.withValues(alpha: .1),
                         ),
 
                         UIHelper.verticalSpace(16.h),
@@ -144,9 +151,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           alignment: Alignment.centerRight,
                           child: CustomTexButton(
                             onPressed: () {
-                              NavigationService.navigateTo(Routes.forgotPWScreen);
+                              NavigationService.navigateTo(
+                                  Routes.forgotPWScreen);
                             },
                             title: "Forgot password?",
+                            textStyle: TextFontStyle.textStylec14cFFFFFFInter400
+                                .copyWith(
+                              decoration: TextDecoration.underline,
+                              decorationColor: Colors.white,
+                            ),
                           ),
                         ),
 
@@ -158,11 +171,51 @@ class _LoginScreenState extends State<LoginScreen> {
                           title: _isLoading ? "Signing In..." : "Sign In",
                           isLoading: _isLoading,
                         ),
+
+                        UIHelper.verticalSpace(16.h),
+
+                        TextButton(
+                          onPressed: () {
+                            NavigationService.navigateToReplacement(
+                                Routes.dashboardScreen);
+                          },
+                          child: Text(
+                            "Continue as Guest",
+                            style: TextFontStyle.textStylec14cFFFFFFInter400
+                                .copyWith(
+                              decoration: TextDecoration.underline,
+                              decorationColor: Colors.white,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
 
                   UIHelper.verticalSpace(40.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Don't have an account? ",
+                        style: TextFontStyle.textStylec14cFFFFFFInter400,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          NavigationService.navigateTo(Routes.signUpScreen);
+                        },
+                        child: Text(
+                          "Sign Up",
+                          style: TextFontStyle.textStylec14cFFFFFFInter400
+                              .copyWith(
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
+                            decorationColor: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   UIHelper.verticalSpace(20.h),
                 ],
               ),

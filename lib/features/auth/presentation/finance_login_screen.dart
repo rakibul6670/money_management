@@ -21,8 +21,11 @@ class _FinanceLoginScreenState extends State<FinanceLoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        extendBodyBehindAppBar: true,
         backgroundColor: Colors.transparent,
         body: Container(
+          height: double.infinity,
+          width: double.infinity,
           decoration: const BoxDecoration(
             image: DecorationImage(
               image: AssetImage('assets/images/splash_auth_bg.png'),
